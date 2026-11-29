@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>SvaasEka+ | Policy, OPD Reimbursement, Vouchers & Learn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              teal: '#0D9488',
+              tealDark: '#0F766E',
+              tealLight: '#CCFBF1',
+              gold: '#F59E0B',
+              goldLight: '#FEF3C7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Mobile Frame Mode Styling */
+    .mobile-frame-wrapper {
+      max-width: 414px;
+      margin: 1.25rem auto;
+      border: 10px solid #0F172A;
+      border-radius: 2.5rem;
+      background: #F8FAFC;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+      position: relative;
+      min-height: 780px;
+      max-height: 820px;
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-frame-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding-bottom: 72px;
+    }
+    .mobile-frame-wrapper .desktop-grid-override {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+    .mobile-frame-wrapper .hide-in-mobile {
+      display: none !important;
+    }
+    .mobile-frame-wrapper .mobile-compact-pad {
+      padding: 0.875rem !important;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+    }
+    .ocr-pulse {
+      animation: pulseGlow 1.8s infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    /* Installed Android app (APK) only: native-style bottom tab bar. Browsers keep the web portal. */
+    body.native-app #mobile-bottom-bar {
+      display: flex !important;
+      position: fixed;
+      padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));
+    }
+    body.native-app #app-content { padding-bottom: 96px; }
+    body.native-app #desktop-nav,
+    body.native-app #viewport-toggle { display: none !important; }
+    @media (max-width: 639px) {
+      #toast-container { left: 1rem; right: 1rem; width: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Global Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Logo & ABHA Pill -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg tracking-tight text-white">SvaasEka<span class="text-teal-400">+</span></span>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span> ABDM / ABHA Linked
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Policy • OPD Claims • Vouchers • Learn <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] font-bold">DEMO DATA</span></p>
+          </div>
+        </div>
+
+        <!-- Viewport Mode Toggle & Demo Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="viewport-toggle" class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center text-xs font-medium">
+            <button id="btn-view-web" onclick="setViewportMode('web')" class="px-2.5 py-1.5 rounded-lg bg-teal-600 text-white flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+              <span>Web Portal</span>
+            </button>
+            <button id="btn-view-mobile" onclick="setViewportMode('mobile')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+              <span>Mobile App</span>
+            </button>
+          </div>
+
+          <button onclick="resetDemoState()" title="Reset Demo Data" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium border border-slate-700 transition">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Role & Module Navigation Bar -->
+      <nav id="desktop-nav" class="flex overflow-x-auto gap-1.5 pb-2.5 pt-1 no-scrollbar">
+        <button onclick="switchTab('policy')" data-tab="policy" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>1. My Policy</span>
+        </button>
+        <button onclick="switchTab('member')" data-tab="member" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>2. OPD Claims &amp; Reimbursements</span>
+        </button>
+        <button onclick="switchTab('vouchers')" data-tab="vouchers" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>3. Happiness Vouchers</span>
+          <span id="nav-voucher-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-bold">₹1,500</span>
+        </button>
+        <button onclick="switchTab('learn')" data-tab="learn" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>4. Learn &amp; Courses</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500 text-white font-bold">NEW</span>
+        </button>
+        <button onclick="switchTab('phr')" data-tab="phr" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>5. Health Vault</span>
+        </button>
+        <button onclick="switchTab('admin')" data-tab="admin" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span>6. Admin Desk</span>
+          <span id="nav-pending-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white font-bold">1</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace Wrapper (Switches between full web & mobile device shell) -->
+  <div id="workspace-shell" class="flex-1 w-full">
+    <!-- Mobile Notch Header (Visible only in Mobile App Frame Mode) -->
+    <div id="mobile-notch" class="hidden bg-slate-900 text-white px-5 py-2.5 flex items-center justify-between text-xs border-b border-slate-800">
+      <span class="font-semibold">9:41 AM</span>
+      <div class="w-24 h-4 bg-black rounded-full"></div>
+      <span class="font-semibold text-teal-400">5G • 100%</span>
+    </div>
+
+    <main id="app-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Dynamic Content Rendered by JS -->
+    </main>
+
+    <!-- Mobile Bottom Tab Bar (Visible only in Mobile App Frame Mode) -->
+    <div id="mobile-bottom-bar" class="hidden absolute bottom-0 inset-x-0 bg-white border-t border-slate-200 px-1 py-1.5 flex justify-around items-center z-30">
+      <button onclick="switchTab('policy')" data-mobtab="policy" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">🛡️</span>
+        <span>Policy</span>
+      </button>
+      <button onclick="switchTab('member')" data-mobtab="member" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">💳</span>
+        <span>Claims</span>
+      </button>
+      <button onclick="switchTab('vouchers')" data-mobtab="vouchers" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">🎁</span>
+        <span>Vouchers</span>
+      </button>
+      <button onclick="switchTab('learn')" data-mobtab="learn" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">🎓</span>
+        <span>Learn</span>
+      </button>
+      <button onclick="switchTab('phr')" data-mobtab="phr" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">📄</span>
+        <span>Vault</span>
+      </button>
+      <button onclick="switchTab('admin')" data-mobtab="admin" class="mob-tab flex-1 flex flex-col items-center py-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="text-lg leading-none mb-0.5">📊</span>
+        <span>Admin</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Plan Upgrade / Change Modal -->
+  <div id="plan-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-2">Monthly Subscription &amp; Instant Benefit Unlock</span>
+          <h2 class="text-2xl font-display font-extrabold text-slate-900">Choose Your OPD + Happiness Plan</h2>
+          <p class="text-sm text-slate-500 mt-1">Pay monthly, claim OPD reimbursements every month, and get Shopping &amp; Travel voucher quota plus Learn courses.</p>
+        </div>
+        <button onclick="closePlanModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Billing Cycle Toggle -->
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="text-sm font-semibold text-slate-700">Monthly AutoPay</span>
+        <button id="billing-toggle" onclick="toggleBillingCycle()" class="w-14 h-7 rounded-full bg-teal-600 p-1 transition flex items-center">
+          <span id="billing-dot" class="w-5 h-5 rounded-full bg-white shadow transform transition translate-x-0"></span>
+        </button>
+        <span class="text-sm font-semibold text-slate-700">Annual Plan <span class="ml-1 px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800 font-bold">Save 15%</span></span>
+      </div>
+
+      <div id="plan-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Copy Helper Input -->
+  <input type="text" id="clipboard-helper" class="sr-only" aria-hidden="true" />
+
+  <script>
+    // =========================================================================
+    // 1. MASTER APPLICATION DATA & CONFIGURATION
+    // =========================================================================
+    const PLANS = {
+      starter: {
+        id: 'starter',
+        name: 'Starter Care',
+        tagline: 'Essential monthly OPD + weekend rewards for individuals',
+        monthlyPrice: 499,
+        monthlyOpdLimit: 1500,
+        monthlyVoucherAllowance: 750,
+        coPayPercent: 10,
+        membersCovered: '1 Adult (Self)',
+        subLimits: {
+          consultation: 600,
+          pharmacy: 500,
+          diagnostics: 400
+        },
+        badge: 'Value Entry'
+      },
+      gold: {
+        id: 'gold',
+        name: 'Family Gold',
+        tagline: 'Our most popular monthly OPD wallet + travel & shopping perks',
+        monthlyPrice: 999,
+        monthlyOpdLimit: 3500,
+        monthlyVoucherAllowance: 1500,
+        coPayPercent: 5,
+        membersCovered: 'Up to 4 Family Members',
+        subLimits: {
+          consultation: 1400,
+          pharmacy: 1200,
+          diagnostics: 900
+        },
+        badge: 'Most Popular'
+      },
+      platinum: {
+        id: 'platinum',
+        name: 'Executive Platinum',
+        tagline: 'Zero co-pay comprehensive OPD + premium flight & shopping passes',
+        monthlyPrice: 1999,
+        monthlyOpdLimit: 7500,
+        monthlyVoucherAllowance: 3000,
+        coPayPercent: 0,
+        membersCovered: 'Up to 6 Members + Parents',
+        subLimits: {
+          consultation: 3000,
+          pharmacy: 2500,
+          diagnostics: 2000
+        },
+        badge: '0% Co-Pay'
+      }
+    };
+
+    const OCR_SAMPLES = [
+      {
+        category: 'consultation',
+        patient: 'Rohan Sharma (Self)',
+        provider: 'Dr. Ananya Deshmukh • Apollo Clinic, Pune',
+        nmcReg: 'MMC-2016/04/1892',
+        invoiceNo: 'INV-APL-88412',
+        date: '2026-11-24',
+        amount: 800,
+        ocrNote: 'Verified NMC Reg #MMC-2016/04/1892 • Digital Rx Linked • Consultation Fee ₹800'
+      },
+      {
+        category: 'pharmacy',
+        patient: 'Priya Sharma (Spouse)',
+        provider: 'MedPlus Health Services Pvt Ltd • GSTIN 27AABCM4921K1Z5',
+        nmcReg: 'MMC-2018/09/4410',
+        invoiceNo: 'GST-MED-99204',
+        date: '2026-11-23',
+        amount: 640,
+        ocrNote: 'GSTIN Validated • Matched with Eka Rx #RX-7721 (Azithromycin & Pantoprazole)'
+      },
+      {
+        category: 'diagnostics',
+        patient: 'Rohan Sharma (Self)',
+        provider: 'Dr. Lal PathLabs • NABL Accredited Center',
+        nmcReg: 'NABL-MC-2910',
+        invoiceNo: 'LPL-2026-55109',
+        date: '2026-11-22',
+        amount: 750,
+        ocrNote: 'CBC + HbA1c + Lipid Profile • NABL Lab Verified • Invoice ₹750'
+      }
+    ];
+
+    const INITIAL_VOUCHERS = [
+      {
+        id: 'v-mmt',
+        brand: 'MakeMyTrip',
+        category: 'travel',
+        title: '₹750 Instant Flight Discount',
+        subtitle: 'Valid on domestic & international round-trip bookings',
+        costFromQuota: 500,
+        faceValue: 750,
+        color: 'from-blue-600 to-sky-500',
+        icon: '✈️',
+        status: 'unlocked',
+        code: 'MMT-SVAAS-750X',
+        expiry: '31 Dec 2026'
+      },
+      {
+        id: 'v-amazon',
+        brand: 'Amazon Pay',
+        category: 'shopping',
+        title: '₹500 Amazon Pay Gift Card',
+        subtitle: 'Add directly to Amazon Pay wallet for shopping & bills',
+        costFromQuota: 500,
+        faceValue: 500,
+        color: 'from-slate-800 to-amber-600',
+        icon: '🛍️',
+        status: 'available',
+        code: 'AMZ-EKA-500G',
+        expiry: '31 Jan 2027'
+      },
+      {
+        id: 'v-emt',
+        brand: 'EaseMyTrip',
+        category: 'travel',
+        title: '₹1,000 Luxury & Boutique Hotel Stay',
+        subtitle: 'Zero convenience fee + ₹1,000 off on 2+ night stays',
+        costFromQuota: 500,
+        faceValue: 1000,
+        color: 'from-cyan-600 to-blue-700',
+        icon: '🏨',
+        status: 'available',
+        code: 'EMT-STAY-1000',
+        expiry: '31 Dec 2026'
+      },
+      {
+        id: 'v-myntra',
+        brand: 'Myntra',
+        category: 'shopping',
+        title: '₹600 Fashion & Lifestyle Pass',
+        subtitle: 'Applicable on apparel, footwear & accessories above ₹1,999',
+        costFromQuota: 350,
+        faceValue: 600,
+        color: 'from-pink-600 to-rose-500',
+        icon: '👗',
+        status: 'available',
+        code: 'MYN-GOLD-600',
+        expiry: '15 Jan 2027'
+      },
+      {
+        id: 'v-uber',
+        brand: 'Uber India',
+        category: 'travel',
+        title: '₹250 Uber Premier & Airport Ride Credit',
+        subtitle: 'Instant voucher for clinic visits or airport transfers',
+        costFromQuota: 200,
+        faceValue: 250,
+        color: 'from-zinc-900 to-zinc-700',
+        icon: '🚖',
+        status: 'available',
+        code: 'UBER-SVAAS-250',
+        expiry: '31 Dec 2026'
+      },
+      {
+        id: 'v-decathlon',
+        brand: 'Decathlon',
+        category: 'dining',
+        title: '₹500 Active Sports & Fitness Voucher',
+        subtitle: 'Redeemable online & across 100+ Decathlon stores in India',
+        costFromQuota: 300,
+        faceValue: 500,
+        color: 'from-blue-700 to-indigo-600',
+        icon: '🏃',
+        status: 'available',
+        code: 'DEC-FIT-500',
+        expiry: '28 Feb 2027'
+      },
+      {
+        id: 'v-ixigo',
+        brand: 'ixigo Trains',
+        category: 'travel',
+        title: '₹300 Train & Bus Cashback Pass',
+        subtitle: 'Instant wallet credit on IRCTC authorized train bookings',
+        costFromQuota: 200,
+        faceValue: 300,
+        color: 'from-orange-600 to-amber-500',
+        icon: '🚆',
+        status: 'available',
+        code: 'IXI-RAIL-300',
+        expiry: '31 Dec 2026'
+      },
+      {
+        id: 'v-zomato',
+        brand: 'Zomato / Swiggy',
+        category: 'dining',
+        title: '₹350 Healthy Meals & Dining Voucher',
+        subtitle: 'Valid on healthy bowls, salads & weekend family dining',
+        costFromQuota: 250,
+        faceValue: 350,
+        color: 'from-red-600 to-rose-600',
+        icon: '🥗',
+        status: 'available',
+        code: 'FOOD-WELL-350',
+        expiry: '31 Dec 2026'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'policy',
+      viewportMode: 'web',
+      selectedMonth: 'Nov 2026',
+      billingCycle: 'monthly', // 'monthly' | 'annual'
+      currentPlanId: 'gold',
+      ocrSampleIndex: 0,
+      voucherCategoryFilter: 'all',
+      memberProfile: {
+        name: 'Rohan Sharma',
+        abhaId: '91-4829-7710-3391@abdm',
+        upiId: 'rohan.sharma@okicici',
+        bankVerified: true,
+        streakMonths: 5,
+        policyNo: 'SVE-OPD-2026-004829',
+        policyStart: '01 Jul 2026',
+        policyRenewal: '30 Jun 2027'
+      },
+      learn: {
+        completedLessons: ['fl-opd'],
+        openLesson: null,
+        openCourse: null,
+        owned: {},
+        quotaSpent: 0,
+        chat: [
+          { from: 'ai', text: 'Hi! I am your AI Tutor. Ask me about your policy, co-pay, sub-limits, claims or vouchers.' }
+        ]
+      },
+      claims: [
+        {
+          id: 'CLM-9042',
+          month: 'Nov 2026',
+          category: 'consultation',
+          patient: 'Rohan Sharma (Self)',
+          provider: 'Dr. Vikram Kulkarni • Sahyadri Clinic',
+          nmcReg: 'MMC-2014/02/1109',
+          invoiceNo: 'SHY-2026-1102',
+          date: '2026-11-08',
+          grossAmount: 600,
+          payoutAmount: 570,
+          status: 'Paid via UPI',
+          utr: 'UPI63129084112',
+          ocrScore: 98,
+          fraudRisk: 'Low'
+        },
+        {
+          id: 'CLM-9089',
+          month: 'Nov 2026',
+          category: 'pharmacy',
+          patient: 'Priya Sharma (Spouse)',
+          provider: 'Wellness Forever Medicare • Mumbai',
+          nmcReg: 'MMC-2014/02/1109',
+          invoiceNo: 'WF-GST-7741',
+          date: '2026-11-15',
+          grossAmount: 520,
+          payoutAmount: 494,
+          status: 'Paid via UPI',
+          utr: 'UPI63199402819',
+          ocrScore: 96,
+          fraudRisk: 'Low'
+        },
+        {
+          id: 'CLM-9114',
+          month: 'Nov 2026',
+          category: 'diagnostics',
+          patient: 'Rohan Sharma (Self)',
+          provider: 'Thyrocare Aarogyam Center',
+          nmcReg: 'NABL-MC-3318',
+          invoiceNo: 'THY-882104',
+          date: '2026-11-21',
+          grossAmount: 450,
+          payoutAmount: 428,
+          status: 'AI OCR Verified',
+          utr: 'Pending Settlement',
+          ocrScore: 94,
+          fraudRisk: 'Low'
+        },
+        {
+          id: 'CLM-8810',
+          month: 'Oct 2026',
+          category: 'consultation',
+          patient: 'Aarav Sharma (Child)',
+          provider: 'Dr. Neha Joshi • Rainbow Pediatrics',
+          nmcReg: 'MMC-2017/06/3321',
+          invoiceNo: 'RBP-4410',
+          date: '2026-10-14',
+          grossAmount: 700,
+          payoutAmount: 665,
+          status: 'Paid via UPI',
+          utr: 'UPI62811049210',
+          ocrScore: 99,
+          fraudRisk: 'Low'
+        },
+        {
+          id: 'CLM-8892',
+          month: 'Oct 2026',
+          category: 'pharmacy',
+          patient: 'Aarav Sharma (Child)',
+          provider: 'Apollo Pharmacy • Pune',
+          nmcReg: 'MMC-2017/06/3321',
+          invoiceNo: 'APL-99120',
+          date: '2026-10-14',
+          grossAmount: 480,
+          payoutAmount: 456,
+          status: 'Paid via UPI',
+          utr: 'UPI62811058321',
+          ocrScore: 97,
+          fraudRisk: 'Low'
+        }
+      ],
+      vouchers: INITIAL_VOUCHERS,
+      voucherHistory: [
+        {
+          date: '2026-11-12',
+          brand: 'MakeMyTrip',
+          title: '₹750 Instant Flight Discount',
+          quotaUsed: 500,
+          faceValue: 750,
+          code: 'MMT-SVAAS-750X'
+        }
+      ],
+      prescriptions: [
+        {
+          id: 'RX-7721',
+          date: '23 Nov 2026',
+          doctor: 'Dr. Ananya Deshmukh (MD General Medicine)',
+          clinic: 'Apollo Clinic, Pune',
+          diagnosis: 'Acute Upper Respiratory Tract Infection & Acid Reflux',
+          medicines: ['Azithromycin 500mg (1-0-0 x 5 days)', 'Pantoprazole 40mg (1-0-0 BF x 10 days)', 'Levocetirizine 5mg (0-0-1 x 5 days)'],
+          pharmacyEstimate: 420,
+          reordered: false
+        },
+        {
+          id: 'RX-7640',
+          date: '08 Nov 2026',
+          doctor: 'Dr. Vikram Kulkarni (Diabetologist)',
+          clinic: 'Sahyadri Speciality Clinic',
+          diagnosis: 'Routine Metabolic & Vitamin D3 Optimization',
+          medicines: ['Cholecalciferol 60,000 IU (Once weekly x 8 weeks)', 'Metformin SR 500mg (0-0-1 x 30 days)'],
+          pharmacyEstimate: 360,
+          reordered: true
+        }
+      ],
+      adminSim: {
+        subscribers: 900,
+        utilizationPct: 11, // avg share of the monthly OPD cap actually claimed per subscriber
+        voucherPartnerCostRatio: 0.20, // Net platform cost of vouchers after partner co-funding and unredeemed quota
+        courseUptakePct: 12 // % of subscribers buying one paid course per month
+      }
+    };
+
+    // Load or initialize state
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('svaaseka_opd_state_v3');
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('svaaseka_opd_state_v3', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save localStorage', e);
+      }
+    }
+
+    function resetDemoState() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderApp();
+      showToast('Demo data reset to fresh default state!', 'teal');
+    }
+
+    // =========================================================================
+    // 2. HELPER CALCULATIONS (WALLET, SUB-LIMITS, VOUCHERS)
+    // =========================================================================
+    function getCurrentPlan() {
+      return PLANS[state.currentPlanId] || PLANS.gold;
+    }
+
+    function getMonthlyUsage(month) {
+      const plan = getCurrentPlan();
+      const monthClaims = state.claims.filter(
+        c => c.month === month && c.status !== 'Rejected'
+      );
+
+      const used = {
+        consultation: 0,
+        pharmacy: 0,
+        diagnostics: 0,
+        totalPayout: 0,
+        totalGross: 0
+      };
+
+      monthClaims.forEach(c => {
+        if (used[c.category] !== undefined) {
+          used[c.category] += c.payoutAmount;
+        }
+        used.totalPayout += c.payoutAmount;
+        used.totalGross += c.grossAmount;
+      });
+
+      return {
+        used,
+        remainingTotal: Math.max(0, plan.monthlyOpdLimit - used.totalPayout),
+        remainingByCategory: {
+          consultation: Math.max(0, plan.subLimits.consultation - used.consultation),
+          pharmacy: Math.max(0, plan.subLimits.pharmacy - used.pharmacy),
+          diagnostics: Math.max(0, plan.subLimits.diagnostics - used.diagnostics)
+        }
+      };
+    }
+
+    function getVoucherStats() {
+      const plan = getCurrentPlan();
+      const quotaUsed = state.vouchers
+        .filter(v => v.status === 'unlocked' || v.status === 'redeemed')
+        .reduce((sum, v) => sum + v.costFromQuota, 0) + ((state.learn && state.learn.quotaSpent) || 0);
+
+      const totalFaceValueUnlocked = state.vouchers
+        .filter(v => v.status === 'unlocked' || v.status === 'redeemed')
+        .reduce((sum, v) => sum + v.faceValue, 0);
+
+      // Bonus quota earned from verified claims this month
+      const novVerifiedClaims = state.claims.filter(
+        c => c.month === 'Nov 2026' && (c.status === 'Paid via UPI' || c.status === 'AI OCR Verified')
+      ).length;
+      const bonusQuota = novVerifiedClaims >= 2 ? 250 : 0;
+
+      const learnBonus = Math.min(LESSON_BONUS_CAP, ((state.learn && state.learn.completedLessons.length) || 0) * LESSON_BONUS);
+      const totalQuota = plan.monthlyVoucherAllowance + bonusQuota + learnBonus;
+      const remainingQuota = Math.max(0, totalQuota - quotaUsed);
+
+      return {
+        baseQuota: plan.monthlyVoucherAllowance,
+        bonusQuota,
+        learnBonus,
+        totalQuota,
+        quotaUsed,
+        remainingQuota,
+        totalFaceValueUnlocked
+      };
+    }
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & VIEWPORT CONTROLS
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      renderApp();
+    }
+
+    function setViewportMode(mode) {
+      state.viewportMode = mode;
+      saveState();
+      applyViewportStyling();
+      renderApp();
+    }
+
+    function applyViewportStyling() {
+      const shell = document.getElementById('workspace-shell');
+      const main = document.getElementById('app-content');
+      const notch = document.getElementById('mobile-notch');
+      const bottomBar = document.getElementById('mobile-bottom-bar');
+      const btnWeb = document.getElementById('btn-view-web');
+      const btnMob = document.getElementById('btn-view-mobile');
+
+      const mode = isNativeApp() ? 'web' : state.viewportMode;
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame-wrapper');
+        main.classList.add('mobile-frame-scroll');
+        notch.classList.remove('hidden');
+        bottomBar.classList.remove('hidden');
+
+        btnMob.classList.add('bg-teal-600', 'text-white');
+        btnMob.classList.remove('text-slate-300');
+        btnWeb.classList.remove('bg-teal-600', 'text-white');
+        btnWeb.classList.add('text-slate-300');
+      } else {
+        shell.classList.remove('mobile-frame-wrapper');
+        main.classList.remove('mobile-frame-scroll');
+        notch.classList.add('hidden');
+        bottomBar.classList.add('hidden');
+
+        btnWeb.classList.add('bg-teal-600', 'text-white');
+        btnWeb.classList.remove('text-slate-300');
+        btnMob.classList.remove('bg-teal-600', 'text-white');
+        btnMob.classList.add('text-slate-300');
+      }
+    }
+
+    function updateNavigationHighlights() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === state.activeTab) {
+          btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        }
+      });
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        if (btn.dataset.mobtab === state.activeTab) {
+          btn.classList.add('text-teal-600');
+          btn.classList.remove('text-slate-500');
+        } else {
+          btn.classList.remove('text-teal-600');
+          btn.classList.add('text-slate-500');
+        }
+      });
+
+      const vStats = getVoucherStats();
+      const vBadge = document.getElementById('nav-voucher-badge');
+      if (vBadge) vBadge.textContent = formatINR(vStats.remainingQuota) + ' left';
+
+      const pendingCount = state.claims.filter(c => c.status === 'AI OCR Verified' || c.status === 'Submitted').length;
+      const pBadge = document.getElementById('nav-pending-badge');
+      if (pBadge) {
+        pBadge.textContent = pendingCount;
+        pBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATIONS & CLIPBOARD
+    // =========================================================================
+    function showToast(message, tone = 'teal') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        teal: 'bg-slate-900 border-teal-500 text-white',
+        gold: 'bg-amber-950 border-amber-400 text-amber-50',
+        rose: 'bg-rose-950 border-rose-500 text-rose-50'
+      };
+      toast.className = `pointer-events-auto border-l-4 ${colors[tone] || colors.teal} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white font-bold">&times;</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function copyPromoCode(code) {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = code;
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied voucher code <strong>${code}</strong> to clipboard!`, 'gold');
+      } catch (err) {
+        showToast(`Voucher Code: ${code}`, 'gold');
+      }
+    }
+
+    // =========================================================================
+    // 4B. MODULE: MY POLICY (HOME)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function getClaimsSummary() {
+      const all = state.claims;
+      const paid = all.filter(c => c.status === 'Paid via UPI');
+      const pending = all.filter(c => c.status === 'AI OCR Verified' || c.status === 'Submitted');
+      const rejected = all.filter(c => c.status === 'Rejected');
+      const sum = arr => arr.reduce((s, c) => s + c.payoutAmount, 0);
+      return {
+        total: all.length,
+        paidCount: paid.length,
+        pendingCount: pending.length,
+        rejectedCount: rejected.length,
+        pendingAmount: sum(pending),
+        paidThisMonth: sum(paid.filter(c => c.month === 'Nov 2026')),
+        paidYtd: sum(paid),
+        expectedTotal: sum(paid) + sum(pending)
+      };
+    }
+
+    function renderPolicyModule() {
+      const plan = getCurrentPlan();
+      const p = state.memberProfile;
+      const vStats = getVoucherStats();
+      const cs = getClaimsSummary();
+      const usage = getMonthlyUsage('Nov 2026');
+      const quotaPct = vStats.totalQuota > 0 ? Math.min(100, Math.round((vStats.quotaUsed / vStats.totalQuota) * 100)) : 0;
+
+      const steps = [
+        { icon: '📤', title: 'Submit bill', note: 'Upload invoice + prescription' },
+        { icon: '🤖', title: 'AI check', note: 'OCR reads bill, verifies doctor / GSTIN' },
+        { icon: '✅', title: 'Approval', note: 'Adjudicator review within 24 hours' },
+        { icon: '💸', title: 'UPI payout', note: 'Paid to your verified UPI ID' }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <!-- Policy Card -->
+          <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 rounded-3xl p-5 sm:p-7 text-white shadow-lg mobile-compact-pad">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">● Policy Active</span>
+                <h1 class="text-2xl font-display font-extrabold mt-2">${plan.name}</h1>
+                <p class="text-xs text-slate-300 mt-0.5">Policy holder: <strong class="text-white">${p.name}</strong></p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-teal-300 font-bold">Monthly Premium</p>
+                <p class="text-2xl font-display font-extrabold">${formatINR(plan.monthlyPrice)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 text-xs">
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-slate-300">Policy No.</p><p class="font-mono font-bold mt-0.5">${p.policyNo}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-slate-300">Start Date</p><p class="font-bold mt-0.5">${p.policyStart}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-slate-300">Renewal Date</p><p class="font-bold mt-0.5">${p.policyRenewal}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-slate-300">Co-Pay</p><p class="font-bold mt-0.5">${plan.coPayPercent}%</p></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-4 text-xs text-slate-300">
+              <span>👨‍👩‍👧‍👦 ${plan.membersCovered} • ABHA <span class="font-mono text-white">${p.abhaId}</span></span>
+              <button onclick="openPlanModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/15 transition">Change / Upgrade Plan</button>
+            </div>
+          </div>
+
+          <!-- Expected Return + Claims Summary -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 desktop-grid-override">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Money Coming Back To You</span>
+              <h2 class="text-lg font-display font-extrabold text-slate-900">Total Claim Expected to be Returned</h2>
+              <p class="text-4xl font-display font-extrabold text-slate-900 mt-3">${formatINR(cs.expectedTotal)}</p>
+              <p class="text-xs text-slate-500 mt-1">Paid so far + approved payouts still in process</p>
+              <div class="grid grid-cols-3 gap-3 mt-4 text-xs">
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+                  <p class="text-amber-800">Pending payout</p>
+                  <p class="text-lg font-display font-extrabold text-amber-900">${formatINR(cs.pendingAmount)}</p>
+                </div>
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+                  <p class="text-emerald-800">Paid in Nov</p>
+                  <p class="text-lg font-display font-extrabold text-emerald-900">${formatINR(cs.paidThisMonth)}</p>
+                </div>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
+                  <p class="text-slate-600">Paid this year</p>
+                  <p class="text-lg font-display font-extrabold text-slate-900">${formatINR(cs.paidYtd)}</p>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-3">Still claimable this month: <strong class="text-slate-900">${formatINR(usage.remainingTotal)}</strong> of ${formatINR(plan.monthlyOpdLimit)}</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Your Existing Claims</span>
+              <h2 class="text-lg font-display font-extrabold text-slate-900">Claims Summary</h2>
+              <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3"><p class="text-slate-500">Submitted</p><p class="text-2xl font-display font-extrabold text-slate-900">${cs.total}</p></div>
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><p class="text-emerald-700">Approved &amp; paid</p><p class="text-2xl font-display font-extrabold text-emerald-800">${cs.paidCount}</p></div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3"><p class="text-amber-700">In process</p><p class="text-2xl font-display font-extrabold text-amber-800">${cs.pendingCount}</p></div>
+                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3"><p class="text-rose-700">Rejected</p><p class="text-2xl font-display font-extrabold text-rose-800">${cs.rejectedCount}</p></div>
+              </div>
+              <button onclick="switchTab('member')" class="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">View claims / Submit a new claim →</button>
+            </div>
+          </div>
+
+          <!-- Happiness Benefit -->
+          <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-5 sm:p-6 text-white shadow mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-100">🎁 Your Happiness Benefit</span>
+                <p class="text-3xl font-display font-extrabold mt-1">${formatINR(vStats.remainingQuota)} <span class="text-sm font-semibold text-amber-100">left of ${formatINR(vStats.totalQuota)}</span></p>
+              </div>
+              <button onclick="switchTab('vouchers')" class="px-4 py-2.5 rounded-xl bg-slate-950/30 hover:bg-slate-950/40 text-white text-xs font-bold border border-white/20 transition">Redeem vouchers →</button>
+            </div>
+            <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden mt-3">
+              <div class="h-full bg-white rounded-full" style="width: ${quotaPct}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-amber-50 mt-2">
+              <span>Plan quota: <strong>${formatINR(vStats.baseQuota)}</strong></span>
+              <span>Claim bonus: <strong>+${formatINR(vStats.bonusQuota)}</strong></span>
+              <span>Learning bonus: <strong>+${formatINR(vStats.learnBonus)}</strong></span>
+              <span>Used: <strong>${formatINR(vStats.quotaUsed)}</strong></span>
+            </div>
+          </div>
+
+          <!-- Payout Policy -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">How You Get Paid</span>
+            <h2 class="text-lg font-display font-extrabold text-slate-900">Payout Policy</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+              ${steps.map((s, i) => `
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-teal-600 text-white text-[11px] font-bold flex items-center justify-center">${i + 1}</span>
+                    <span class="text-lg">${s.icon}</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-900 mt-2">${s.title}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${s.note}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5 desktop-grid-override">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Limits on your plan</h3>
+                <table class="w-full text-xs">
+                  <tbody class="divide-y divide-slate-100">
+                    <tr><td class="py-2 text-slate-600">Monthly OPD limit</td><td class="py-2 text-right font-bold text-slate-900">${formatINR(plan.monthlyOpdLimit)}</td></tr>
+                    <tr><td class="py-2 text-slate-600">🩺 Doctor consultations</td><td class="py-2 text-right font-bold text-slate-900">${formatINR(plan.subLimits.consultation)} / month</td></tr>
+                    <tr><td class="py-2 text-slate-600">💊 Pharmacy &amp; medicines</td><td class="py-2 text-right font-bold text-slate-900">${formatINR(plan.subLimits.pharmacy)} / month</td></tr>
+                    <tr><td class="py-2 text-slate-600">🧪 Lab &amp; radiology</td><td class="py-2 text-right font-bold text-slate-900">${formatINR(plan.subLimits.diagnostics)} / month</td></tr>
+                    <tr><td class="py-2 text-slate-600">Co-pay (your share of each bill)</td><td class="py-2 text-right font-bold text-slate-900">${plan.coPayPercent}%</td></tr>
+                    <tr><td class="py-2 text-slate-600">Payout account</td><td class="py-2 text-right font-mono font-bold text-teal-700">${p.upiId}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Good to know</h3>
+                <ul class="space-y-2 text-xs text-slate-700">
+                  <li class="flex gap-2"><span>⏱️</span><span>Submit bills within <strong>30 days</strong> of the bill date.</span></li>
+                  <li class="flex gap-2"><span>📅</span><span>Limits reset on the <strong>1st of every month</strong>; unused OPD limit does not carry forward.</span></li>
+                  <li class="flex gap-2"><span>📄</span><span>Pharmacy claims need a valid prescription and a GST invoice.</span></li>
+                  <li class="flex gap-2"><span>🚫</span><span>Not covered: cosmetic procedures, supplements without prescription, non-registered practitioners.</span></li>
+                  <li class="flex gap-2"><span>💬</span><span>Not sure about a term? <button onclick="switchTab('learn')" class="font-bold text-teal-700 underline">Ask the AI Tutor in Learn</button>.</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-4">Illustrative demo terms. Final limits, timelines and exclusions follow the issued policy wording.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4C. MODULE: LEARN (AWARENESS LESSONS, PAID COURSES, AI TUTOR)
+    // =========================================================================
+    const LESSON_BONUS = 25;
+    const LESSON_BONUS_CAP = 250;
+
+    const FREE_LESSONS = [
+      { id: 'fl-opd', icon: '🩺', title: 'What is OPD cover?', mins: 2,
+        body: 'OPD (out-patient department) cover pays for care that does not need a hospital admission: doctor visits, medicines and lab tests. Many standard health policies pay mainly when you are admitted, so OPD cover fills the everyday gap.' },
+      { id: 'fl-vs', icon: '🏥', title: 'OPD vs hospitalisation cover', mins: 2,
+        body: 'Hospitalisation cover is for big, rare bills such as surgery or a hospital stay. OPD cover is for small, frequent bills. They work together: one protects your savings from a shock, the other reduces what you spend month to month.' },
+      { id: 'fl-reimb', icon: '💸', title: 'How reimbursement works', mins: 3,
+        body: 'You pay the clinic, pharmacy or lab first. Then you upload the bill and prescription in the app. The bill is checked, your co-pay and limits are applied, and the approved amount is paid to your UPI ID.' },
+      { id: 'fl-copay', icon: '🧮', title: 'Co-pay and sub-limits explained', mins: 3,
+        body: 'Co-pay is the share of each bill you pay yourself, for example 5%. A sub-limit is the most the plan pays for one category in a month, such as pharmacy. Your payout is the bill minus co-pay, capped by the sub-limit and the monthly limit.' },
+      { id: 'fl-reject', icon: '🛡️', title: 'How to avoid claim rejection', mins: 2,
+        body: 'Use a registered doctor, keep the prescription, and ask for a proper invoice with the bill number and date. Make sure the patient name matches a covered member, and submit within the allowed time. Most rejections come from missing documents.' },
+      { id: 'fl-abha', icon: '🪪', title: 'ABHA basics', mins: 2,
+        body: 'ABHA is a 14-digit health account number under the Ayushman Bharat Digital Mission. It lets you link your health records from different providers and share them digitally, only with your consent.' }
+    ];
+
+    const COURSES = [
+      { id: 'c-basics', icon: '📘', title: 'Insurance Basics in 60 Minutes', segment: 'Insurance 101', price: 299, duration: '1 hr', level: 'Beginner', rating: 4.7, includedIn: ['gold', 'platinum'],
+        lessons: ['Why insurance exists: pooling risk', 'Premium, sum insured and deductible', 'Reading a policy document', 'How a claim moves from start to finish'],
+        quiz: { q: 'What is a premium?', options: ['The amount you pay to keep the policy active', 'The amount the insurer pays on a claim', 'A penalty for late claims'], answer: 0 } },
+      { id: 'c-opd', icon: '🩺', title: 'Master Your Health & OPD Cover', segment: 'Health & OPD', price: 399, duration: '1.5 hrs', level: 'Beginner', rating: 4.8, includedIn: ['gold', 'platinum'],
+        lessons: ['OPD, day-care and hospitalisation', 'Co-pay, sub-limits and waiting periods', 'Cashless vs reimbursement', 'Documents that get claims approved', 'Getting full value from your plan'],
+        quiz: { q: 'A plan has 5% co-pay. On an ₹800 bill within limits, how much is paid out?', options: ['₹800', '₹760', '₹40'], answer: 1 } },
+      { id: 'c-term', icon: '👪', title: 'Term & Life Insurance Made Simple', segment: 'Life', price: 499, duration: '2 hrs', level: 'Intermediate', rating: 4.6, includedIn: ['platinum'],
+        lessons: ['Term vs endowment vs ULIP', 'How much cover a family needs', 'Riders: what is worth adding', 'Nominees and claim settlement'],
+        quiz: { q: 'Which product is pure protection with no savings part?', options: ['Endowment plan', 'Term plan', 'ULIP'], answer: 1 } },
+      { id: 'c-motor', icon: '🚗', title: 'Motor Insurance & Claims', segment: 'Motor', price: 349, duration: '1 hr', level: 'Beginner', rating: 4.5, includedIn: ['platinum'],
+        lessons: ['Third-party vs comprehensive', 'IDV and no-claim bonus', 'What to do after an accident', 'Add-ons explained'],
+        quiz: { q: 'Which motor cover is mandatory by law in India?', options: ['Comprehensive', 'Third-party liability', 'Zero depreciation'], answer: 1 } },
+      { id: 'c-tax', icon: '🧾', title: 'Insurance & Your Taxes', segment: 'Tax', price: 449, duration: '1.5 hrs', level: 'Intermediate', rating: 4.6, includedIn: ['platinum'],
+        lessons: ['How insurance premiums are treated for tax', 'Health premium deductions: the basics', 'Old vs new tax regime', 'Keeping proofs ready for filing'],
+        quiz: { q: 'What should you keep to support a premium deduction?', options: ['Premium payment receipts', 'Only the policy brochure', 'Nothing is needed'], answer: 0 } },
+      { id: 'c-ai', icon: '🤖', title: 'AI in Insurance: Claims, OCR & Fraud Checks', segment: 'AI', price: 599, duration: '2 hrs', level: 'Intermediate', rating: 4.9, includedIn: [],
+        lessons: ['Where AI is used in insurance today', 'How OCR reads a medical bill', 'Fraud signals and risk scoring', 'AI assistants for policy questions', 'Limits of AI and human review'],
+        quiz: { q: 'What does OCR do in a claim?', options: ['Pays the claim', 'Reads text from the uploaded bill', 'Sets the premium'], answer: 1 } }
+    ];
+
+    const TUTOR_SUGGESTIONS = ['What is co-pay?', 'What is a sub-limit?', 'Why do claims get rejected?', 'When will I get my payout?', 'How do Happiness vouchers work?'];
+
+    function getCourse(id) { return COURSES.find(c => c.id === id); }
+
+    function tutorAnswer(question) {
+      const q = question.toLowerCase();
+      const plan = getCurrentPlan();
+      if (q.includes('co-pay') || q.includes('copay') || q.includes('co pay')) {
+        return `Co-pay is the part of each bill you pay yourself. On your ${plan.name} plan it is ${plan.coPayPercent}%, so on a ₹1,000 bill within limits you would get back ${formatINR(1000 * (1 - plan.coPayPercent / 100))}.`;
+      }
+      if (q.includes('sub-limit') || q.includes('sublimit') || q.includes('limit')) {
+        return `A sub-limit is the most your plan pays for one category in a month. Yours are ${formatINR(plan.subLimits.consultation)} for consultations, ${formatINR(plan.subLimits.pharmacy)} for pharmacy and ${formatINR(plan.subLimits.diagnostics)} for diagnostics, inside an overall ${formatINR(plan.monthlyOpdLimit)} monthly limit.`;
+      }
+      if (q.includes('reject')) {
+        return 'Most rejections come from missing or mismatched documents: no prescription for medicines, an invoice without a bill number, a doctor who is not registered, or a patient who is not a covered member. The free lesson "How to avoid claim rejection" covers this in 2 minutes.';
+      }
+      if (q.includes('payout') || q.includes('when') || q.includes('upi') || q.includes('paid')) {
+        return `After you submit a bill it goes through an AI check and then approval, usually within 24 hours. The approved amount is then sent to your UPI ID ${state.memberProfile.upiId}.`;
+      }
+      if (q.includes('voucher') || q.includes('happiness')) {
+        return `Your plan gives ${formatINR(plan.monthlyVoucherAllowance)} of Happiness quota each month. You spend quota to unlock partner vouchers, and you can earn extra quota by making verified claims and finishing free lessons here in Learn.`;
+      }
+      if (q.includes('abha')) {
+        return 'ABHA is a 14-digit health account number under the Ayushman Bharat Digital Mission. It links your health records across providers and shares them only with your consent.';
+      }
+      if (q.includes('opd')) {
+        return 'OPD cover pays for care without a hospital admission: doctor visits, medicines and lab tests. It complements hospitalisation cover, which handles large, rare bills.';
+      }
+      return 'In this demo I can answer questions about co-pay, sub-limits, payouts, claim rejection, ABHA, OPD and Happiness vouchers. Try one of the suggested questions below.';
+    }
+
+    function askTutor(question) {
+      const text = String(question || '').trim();
+      if (!text) return;
+      state.learn.chat.push({ from: 'user', text });
+      state.learn.chat.push({ from: 'ai', text: tutorAnswer(text) });
+      if (state.learn.chat.length > 12) state.learn.chat = state.learn.chat.slice(-12);
+      saveState();
+      renderApp();
+    }
+
+    function submitTutor(event) {
+      event.preventDefault();
+      const input = document.getElementById('tutor-input');
+      askTutor(input ? input.value : '');
+    }
+
+    function toggleFreeLesson(id) {
+      state.learn.openLesson = state.learn.openLesson === id ? null : id;
+      saveState();
+      renderApp();
+    }
+
+    function completeFreeLesson(id) {
+      if (state.learn.completedLessons.includes(id)) return;
+      const before = Math.min(LESSON_BONUS_CAP, state.learn.completedLessons.length * LESSON_BONUS);
+      state.learn.completedLessons.push(id);
+      const after = Math.min(LESSON_BONUS_CAP, state.learn.completedLessons.length * LESSON_BONUS);
+      saveState();
+      renderApp();
+      showToast(after > before ? `Lesson complete! +${formatINR(after - before)} Happiness quota earned.` : 'Lesson complete!', 'gold');
+    }
+
+    function openCourse(id) { state.learn.openCourse = id; saveState(); renderApp(); }
+    function closeCourse() { state.learn.openCourse = null; saveState(); renderApp(); }
+
+    function enrollCourse(id, method) {
+      const course = getCourse(id);
+      if (!course || state.learn.owned[id]) return;
+      let paid = 0;
+      if (method === 'plan') {
+        if (!course.includedIn.includes(state.currentPlanId)) return;
+      } else if (method === 'quota') {
+        const vStats = getVoucherStats();
+        if (vStats.remainingQuota < course.price) {
+          showToast(`Not enough Happiness quota (${formatINR(vStats.remainingQuota)} left). Pay via UPI instead.`, 'rose');
+          return;
+        }
+        state.learn.quotaSpent += course.price;
+      } else {
+        paid = course.price;
+      }
+      state.learn.owned[id] = { progress: 0, quizPassed: false, paidWith: method, paid, certId: null };
+      state.learn.openCourse = id;
+      saveState();
+      renderApp();
+      const how = method === 'plan' ? 'included in your plan' : method === 'quota' ? `${formatINR(course.price)} Happiness quota used` : `${formatINR(course.price)} paid via UPI (demo)`;
+      showToast(`Enrolled in "${course.title}" - ${how}.`, 'teal');
+    }
+
+    function completeCourseLesson(id) {
+      const course = getCourse(id);
+      const own = state.learn.owned[id];
+      if (!course || !own || own.progress >= course.lessons.length) return;
+      own.progress += 1;
+      saveState();
+      renderApp();
+    }
+
+    function answerQuiz(id, optionIndex) {
+      const course = getCourse(id);
+      const own = state.learn.owned[id];
+      if (!course || !own || own.quizPassed) return;
+      if (optionIndex === course.quiz.answer) {
+        own.quizPassed = true;
+        own.certId = 'SVE-CERT-' + Math.floor(10000 + Math.random() * 89999);
+        saveState();
+        renderApp();
+        showToast('Correct! Your certificate is ready.', 'gold');
+      } else {
+        showToast('Not quite. Review the lessons and try again.', 'rose');
+      }
+    }
+
+    function renderCoursePage(course) {
+      const own = state.learn.owned[course.id];
+      const included = course.includedIn.includes(state.currentPlanId);
+      const total = course.lessons.length;
+      const done = own ? own.progress : 0;
+      const pct = Math.round((done / total) * 100);
+      const vStats = getVoucherStats();
+
+      return `
+        <div class="space-y-5">
+          <button onclick="closeCourse()" class="text-xs font-bold text-teal-700">← Back to Learn</button>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <div class="flex items-start gap-4">
+              <span class="text-4xl">${course.icon}</span>
+              <div class="flex-1">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-50 text-teal-700">${course.segment}</span>
+                <h1 class="text-xl font-display font-extrabold text-slate-900 mt-1">${course.title}</h1>
+                <p class="text-xs text-slate-500 mt-1">${course.duration} • ${course.level} • ⭐ ${course.rating} • ${total} lessons + quiz + certificate</p>
+              </div>
+            </div>
+
+            ${own ? `
+              <div class="mt-4">
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Your progress</span><span>${done}/${total} lessons (${pct}%)</span></div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-600 rounded-full transition-all" style="width:${pct}%"></div></div>
+              </div>
+            ` : `
+              <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                ${included ? `
+                  <p class="text-xs text-slate-600 mb-2">This course is <strong>included free</strong> in your ${getCurrentPlan().name} plan.</p>
+                  <button onclick="enrollCourse('${course.id}','plan')" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition">Start course - Free with plan</button>
+                ` : `
+                  <p class="text-xs text-slate-600 mb-2">Course price: <strong class="text-slate-900 text-base">${formatINR(course.price)}</strong> • one-time, lifetime access</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button onclick="enrollCourse('${course.id}','upi')" class="py-3 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-xs font-bold transition">Buy for ${formatINR(course.price)} via UPI</button>
+                    <button onclick="enrollCourse('${course.id}','quota')" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">Use Happiness quota (${formatINR(vStats.remainingQuota)} left)</button>
+                  </div>
+                `}
+              </div>
+            `}
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <h2 class="text-base font-display font-extrabold text-slate-900 mb-3">Syllabus</h2>
+            <div class="space-y-2">
+              ${course.lessons.map((title, i) => {
+                const isDone = own && i < done;
+                const isNext = own && i === done;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${isDone ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-600'}">${isDone ? '✓' : i + 1}</span>
+                      <span class="text-sm font-semibold text-slate-800">${title}</span>
+                    </div>
+                    ${isNext ? `<button onclick="completeCourseLesson('${course.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-teal-600 text-white text-[11px] font-bold">▶ Play &amp; complete</button>` : !own ? '<span class="text-sm">🔒</span>' : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${own && done >= total ? `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+              <h2 class="text-base font-display font-extrabold text-slate-900">Final quiz</h2>
+              ${own.quizPassed ? `
+                <div class="mt-4 rounded-3xl border-4 border-double border-amber-400 bg-amber-50 p-6 text-center">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Certificate of Completion</p>
+                  <p class="text-xl font-display font-extrabold text-slate-900 mt-2">${state.memberProfile.name}</p>
+                  <p class="text-xs text-slate-600 mt-1">has completed</p>
+                  <p class="text-sm font-bold text-slate-900 mt-1">${course.title}</p>
+                  <p class="text-[11px] text-slate-500 mt-3 font-mono">${own.certId} • 29 Nov 2026 • SvaasEka+ Learn</p>
+                </div>
+              ` : `
+                <p class="text-sm font-semibold text-slate-800 mt-2">${course.quiz.q}</p>
+                <div class="space-y-2 mt-3">
+                  ${course.quiz.options.map((opt, i) => `
+                    <button onclick="answerQuiz('${course.id}', ${i})" class="w-full text-left px-4 py-3 rounded-xl border border-slate-300 hover:border-teal-500 hover:bg-teal-50 text-sm font-medium text-slate-800 transition">${opt}</button>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderLearnModule() {
+      if (!state.learn) state.learn = JSON.parse(JSON.stringify(DEFAULT_STATE.learn));
+      const open = state.learn.openCourse ? getCourse(state.learn.openCourse) : null;
+      if (open) return renderCoursePage(open);
+
+      const vStats = getVoucherStats();
+      const doneCount = state.learn.completedLessons.length;
+      const ownedCount = Object.keys(state.learn.owned).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero -->
+          <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-teal-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg mobile-compact-pad">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-950/25">🎓 SvaasEka+ Learn</span>
+            <h1 class="text-2xl sm:text-3xl font-display font-extrabold mt-2">Understand your cover. Get more from it.</h1>
+            <p class="text-xs sm:text-sm text-indigo-50 mt-1 max-w-2xl leading-relaxed">Free 2-minute awareness lessons, in-depth courses on insurance, OPD and AI, and an AI Tutor for your policy questions.</p>
+            <div class="grid grid-cols-3 gap-3 mt-4 text-xs">
+              <div class="bg-white/15 rounded-2xl p-3"><p class="text-indigo-100">Lessons done</p><p class="text-xl font-display font-extrabold">${doneCount}/${FREE_LESSONS.length}</p></div>
+              <div class="bg-white/15 rounded-2xl p-3"><p class="text-indigo-100">My courses</p><p class="text-xl font-display font-extrabold">${ownedCount}</p></div>
+              <div class="bg-white/15 rounded-2xl p-3"><p class="text-indigo-100">Quota earned</p><p class="text-xl font-display font-extrabold">+${formatINR(vStats.learnBonus)}</p></div>
+            </div>
+          </div>
+
+          <!-- Free Awareness Lessons -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Free Awareness</span>
+                <h2 class="text-lg font-display font-extrabold text-slate-900">Quick lessons</h2>
+              </div>
+              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900">+${formatINR(LESSON_BONUS)} Happiness quota per lesson (max ${formatINR(LESSON_BONUS_CAP)})</span>
+            </div>
+            <div class="space-y-2">
+              ${FREE_LESSONS.map(l => {
+                const isDone = state.learn.completedLessons.includes(l.id);
+                const isOpen = state.learn.openLesson === l.id;
+                return `
+                  <div class="rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/60' : 'border-slate-200 bg-slate-50'}">
+                    <button onclick="toggleFreeLesson('${l.id}')" class="w-full flex items-center justify-between gap-3 p-3.5 text-left">
+                      <span class="flex items-center gap-3">
+                        <span class="text-xl">${l.icon}</span>
+                        <span>
+                          <span class="block text-sm font-bold text-slate-900">${l.title}</span>
+                          <span class="block text-[11px] text-slate-500">${l.mins} min read • Free</span>
+                        </span>
+                      </span>
+                      <span class="text-xs font-bold ${isDone ? 'text-emerald-700' : 'text-teal-700'}">${isDone ? '✓ Done' : isOpen ? 'Close' : 'Open'}</span>
+                    </button>
+                    ${isOpen ? `
+                      <div class="px-4 pb-4">
+                        <p class="text-sm text-slate-700 leading-relaxed">${l.body}</p>
+                        ${isDone ? '' : `<button onclick="completeFreeLesson('${l.id}')" class="mt-3 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Mark as complete</button>`}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Paid Courses -->
+          <div>
+            <div class="mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Courses</span>
+              <h2 class="text-lg font-display font-extrabold text-slate-900">Go deeper</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 desktop-grid-override">
+              ${COURSES.map(c => {
+                const own = state.learn.owned[c.id];
+                const included = c.includedIn.includes(state.currentPlanId);
+                const pct = own ? Math.round((own.progress / c.lessons.length) * 100) : 0;
+                return `
+                  <button onclick="openCourse('${c.id}')" class="text-left bg-white rounded-3xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <span class="text-3xl">${c.icon}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${c.segment}</span>
+                      </div>
+                      <h3 class="font-display font-bold text-slate-900 text-sm mt-3">${c.title}</h3>
+                      <p class="text-[11px] text-slate-500 mt-1">${c.duration} • ${c.level} • ⭐ ${c.rating} • ${c.lessons.length} lessons</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-dashed border-slate-200">
+                      ${own ? `
+                        <div class="flex justify-between text-[11px] font-bold text-teal-700 mb-1"><span>${own.quizPassed ? '🏅 Certified' : 'In progress'}</span><span>${pct}%</span></div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div></div>
+                      ` : `
+                        <div class="flex items-center justify-between">
+                          <span class="text-base font-display font-extrabold ${included ? 'text-emerald-600' : 'text-slate-900'}">${included ? 'Free with plan' : formatINR(c.price)}</span>
+                          <span class="text-xs font-bold text-teal-700">View →</span>
+                        </div>
+                      `}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- AI Tutor -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Ask Anything</span>
+                <h2 class="text-lg font-display font-extrabold text-slate-900">🤖 AI Tutor</h2>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">DEMO • simulated answers</span>
+            </div>
+            <div class="mt-3 space-y-2 max-h-72 overflow-y-auto">
+              ${state.learn.chat.map(m => m.from === 'user' ? `
+                <div class="flex justify-end"><div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-teal-600 text-white text-sm">${escapeHtml(m.text)}</div></div>
+              ` : `
+                <div class="flex justify-start"><div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 text-slate-800 text-sm leading-relaxed">${escapeHtml(m.text)}</div></div>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              ${TUTOR_SUGGESTIONS.map(s => `<button onclick="askTutor('${s}')" class="px-3 py-1.5 rounded-full border border-slate-300 hover:border-teal-500 text-[11px] font-semibold text-slate-700">${s}</button>`).join('')}
+            </div>
+            <form onsubmit="submitTutor(event)" class="flex gap-2 mt-3">
+              <input id="tutor-input" type="text" placeholder="Ask about your policy, co-pay, claims..." class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-xs font-bold transition">Ask</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODULE 1: MEMBER OPD PORTAL & MONTHLY REIMBURSEMENT
+    // =========================================================================
+    function renderMemberPortal() {
+      const plan = getCurrentPlan();
+      const usage = getMonthlyUsage(state.selectedMonth);
+      const vStats = getVoucherStats();
+      const monthClaims = state.claims.filter(c => c.month === state.selectedMonth);
+
+      const pctTotal = Math.min(100, Math.round((usage.used.totalPayout / plan.monthlyOpdLimit) * 100));
+      const pctConsult = Math.min(100, Math.round((usage.used.consultation / plan.subLimits.consultation) * 100));
+      const pctPharm = Math.min(100, Math.round((usage.used.pharmacy / plan.subLimits.pharmacy) * 100));
+      const pctDiag = Math.min(100, Math.round((usage.used.diagnostics / plan.subLimits.diagnostics) * 100));
+
+      return `
+        <div class="space-y-6">
+          <!-- Top Subscription & Instant Value Banner -->
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 rounded-3xl p-5 sm:p-7 text-white shadow-lg border border-slate-700/80 mobile-compact-pad">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                    Active Subscription: ${plan.name} (${formatINR(plan.monthlyPrice)}/mo)
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                    🎁 +${formatINR(plan.monthlyVoucherAllowance)}/mo Happiness Vouchers Included
+                  </span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-display font-extrabold tracking-tight">
+                  Welcome back, ${state.memberProfile.name}
+                </h1>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-300">
+                  <span>ABHA ID: <strong class="text-white font-mono">${state.memberProfile.abhaId}</strong></span>
+                  <span>Payout UPI: <strong class="text-teal-300 font-mono">${state.memberProfile.upiId}</strong> ✓</span>
+                  <span>Co-Pay: <strong class="text-white">${plan.coPayPercent}%</strong></span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="switchTab('vouchers')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                  <span>🎁 Claim ${formatINR(vStats.remainingQuota)} Vouchers</span>
+                </button>
+                <button onclick="openPlanModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/15 transition">
+                  Change / Upgrade Plan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly OPD Wallet + 1-Click Reimbursement Submission Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 desktop-grid-override">
+            <!-- Left 5 Cols: Monthly OPD Reimbursement Wallet -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Monthly Benefit Pool</span>
+                    <h2 class="text-lg font-display font-extrabold text-slate-900">OPD Reimbursement Wallet</h2>
+                  </div>
+                  <select onchange="changeSelectedMonth(this.value)" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="Nov 2026" ${state.selectedMonth === 'Nov 2026' ? 'selected' : ''}>Nov 2026 (Current)</option>
+                    <option value="Oct 2026" ${state.selectedMonth === 'Oct 2026' ? 'selected' : ''}>Oct 2026 (Settled)</option>
+                  </select>
+                </div>
+
+                <!-- Main Wallet Balance Card -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 mb-5">
+                  <div class="flex items-baseline justify-between">
+                    <div>
+                      <p class="text-xs text-slate-500 font-medium">Available to Reimburse (${state.selectedMonth})</p>
+                      <p class="text-3xl font-display font-extrabold text-slate-900 mt-0.5">${formatINR(usage.remainingTotal)}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-xs text-slate-500">Monthly Cap</p>
+                      <p class="text-sm font-bold text-teal-700">${formatINR(plan.monthlyOpdLimit)}</p>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${pctTotal}%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                    <span>Claimed: <strong>${formatINR(usage.used.totalPayout)}</strong> (${pctTotal}%)</span>
+                    <span>Resets 1st of every month</span>
+                  </div>
+                </div>
+
+                <!-- Category Sub-Limits -->
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Monthly Category Sub-Limits</h3>
+                <div class="space-y-3.5">
+                  <!-- Doctor Consultation -->
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700 flex items-center gap-1.5">🩺 Doctor Consultations</span>
+                      <span class="text-slate-900">${formatINR(usage.used.consultation)} / ${formatINR(plan.subLimits.consultation)}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-teal-600 rounded-full" style="width: ${pctConsult}%"></div>
+                    </div>
+                  </div>
+
+                  <!-- Pharmacy -->
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700 flex items-center gap-1.5">💊 Pharmacy &amp; Medicines</span>
+                      <span class="text-slate-900">${formatINR(usage.used.pharmacy)} / ${formatINR(plan.subLimits.pharmacy)}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-indigo-600 rounded-full" style="width: ${pctPharm}%"></div>
+                    </div>
+                  </div>
+
+                  <!-- Diagnostics -->
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700 flex items-center gap-1.5">🧪 Lab &amp; Radiology Tests</span>
+                      <span class="text-slate-900">${formatINR(usage.used.diagnostics)} / ${formatINR(plan.subLimits.diagnostics)}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-amber-500 rounded-full" style="width: ${pctDiag}%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Monthly Value Guarantee Callout -->
+                <div class="mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-3">
+                  <span class="text-xl">✨</span>
+                  <div class="text-xs text-amber-950">
+                    <p class="font-bold">Your Monthly Value</p>
+                    <p class="text-amber-800 mt-0.5 leading-relaxed">
+                      You pay <strong>${formatINR(plan.monthlyPrice)}/mo</strong> and can claim up to <strong>${formatINR(plan.monthlyOpdLimit)}</strong> in OPD reimbursements, plus <strong>${formatINR(plan.monthlyVoucherAllowance)}</strong> of Happiness quota for shopping &amp; travel vouchers each month, as per plan terms.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: 1-Click Submit Monthly Reimbursement Form -->
+            <div class="lg:col-span-7">
+              <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Instant UPI Payout Engine</span>
+                    <h2 class="text-lg font-display font-extrabold text-slate-900">Submit Monthly OPD Reimbursement</h2>
+                  </div>
+                  <button type="button" onclick="simulateOcrScan()" class="ocr-pulse px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-xs font-bold flex items-center gap-2 transition">
+                    <span>⚡ Simulate AI OCR Bill Scan</span>
+                  </button>
+                </div>
+
+                <!-- OCR Status Banner -->
+                <div id="ocr-banner" class="hidden mt-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px]">AI OCR VERIFIED</span>
+                    <span id="ocr-banner-text" class="font-medium"></span>
+                  </div>
+                </div>
+
+                <form id="reimbursement-form" onsubmit="handleClaimSubmit(event)" class="mt-4 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">OPD Expense Category</label>
+                      <select id="claim-category" onchange="recalculatePayoutPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium bg-white focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        <option value="consultation">🩺 Doctor Consultation</option>
+                        <option value="pharmacy">💊 Pharmacy &amp; Medicines (Rx Required)</option>
+                        <option value="diagnostics">🧪 Lab Diagnostics &amp; Scans</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Covered Family Member</label>
+                      <select id="claim-patient" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium bg-white focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        <option value="Rohan Sharma (Self)">Rohan Sharma (Self)</option>
+                        <option value="Priya Sharma (Spouse)">Priya Sharma (Spouse)</option>
+                        <option value="Aarav Sharma (Child)">Aarav Sharma (Child)</option>
+                        <option value="Suresh Sharma (Parent)">Suresh Sharma (Parent)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Doctor / Hospital / Pharmacy Name</label>
+                      <input id="claim-provider" type="text" required placeholder="e.g., Dr. Mehta Clinic / Apollo Pharmacy" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Doctor NMC Reg. / Lab NABL ID</label>
+                      <input id="claim-nmc" type="text" required placeholder="e.g., MMC-2016/04/1892" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">GST Invoice / Bill No.</label>
+                      <input id="claim-invoice" type="text" required placeholder="INV-2026-881" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Bill Date</label>
+                      <input id="claim-date" type="date" value="2026-11-25" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Gross Bill Amount (₹)</label>
+                      <input id="claim-amount" type="number" min="50" max="15000" value="600" oninput="recalculatePayoutPreview()" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <!-- Live Payout Calculation Box -->
+                  <div id="payout-preview-box" class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs space-y-1">
+                      <p class="text-slate-400">Real-Time Reimbursement Calculation</p>
+                      <p id="payout-breakdown-text" class="text-slate-200">Gross ₹600 − 5% Co-Pay (₹30) • Within Category Sub-Limit</p>
+                    </div>
+                    <div class="sm:text-right">
+                      <span class="text-[11px] uppercase tracking-wider text-teal-400 font-bold block">Net UPI Payout</span>
+                      <span id="payout-net-amount" class="text-2xl font-display font-extrabold text-white">₹570</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                    <span class="text-[11px] text-slate-500">📎 Digital Rx &amp; Invoice attached • Instant payout to <strong>${state.memberProfile.upiId}</strong></span>
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition">
+                      Submit Reimbursement Claim →
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Reimbursement Ledger Table -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-display font-extrabold text-slate-900">Monthly Reimbursement History (${state.selectedMonth})</h2>
+                <p class="text-xs text-slate-500">Real-time settlement status &amp; UPI UTR audit trail</p>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">${monthClaims.length} Claims in ${state.selectedMonth}</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3">Claim ID &amp; Date</th>
+                    <th class="py-3 px-3">Category &amp; Provider</th>
+                    <th class="py-3 px-3">Patient</th>
+                    <th class="py-3 px-3">Gross Bill</th>
+                    <th class="py-3 px-3">UPI Payout</th>
+                    <th class="py-3 px-3">Status / UTR</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                  ${monthClaims.map(c => {
+                    const statusBadge = c.status === 'Paid via UPI'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : c.status === 'Rejected'
+                      ? 'bg-rose-50 text-rose-700 border-rose-200'
+                      : 'bg-amber-50 text-amber-700 border-amber-200';
+                    const catLabel = c.category === 'consultation' ? '🩺 Consultation' : c.category === 'pharmacy' ? '💊 Pharmacy' : '🧪 Diagnostics';
+                    return `
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-3">
+                          <div class="font-mono font-bold text-slate-900">${c.id}</div>
+                          <div class="text-[11px] text-slate-400">${c.date}</div>
+                        </td>
+                        <td class="py-3.5 px-3">
+                          <span class="inline-block text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md mb-0.5">${catLabel}</span>
+                          <div class="font-semibold text-slate-800">${c.provider}</div>
+                          <div class="text-[11px] text-slate-400 font-mono">Inv: ${c.invoiceNo}</div>
+                        </td>
+                        <td class="py-3.5 px-3 text-slate-700 font-medium">${c.patient}</td>
+                        <td class="py-3.5 px-3 font-semibold text-slate-600">${formatINR(c.grossAmount)}</td>
+                        <td class="py-3.5 px-3 font-extrabold text-slate-900">${formatINR(c.payoutAmount)}</td>
+                        <td class="py-3.5 px-3">
+                          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${statusBadge}">${c.status}</span>
+                          <div class="text-[10px] font-mono text-slate-400 mt-1">${c.utr}</div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeSelectedMonth(month) {
+      state.selectedMonth = month;
+      saveState();
+      renderApp();
+    }
+
+    function simulateOcrScan() {
+      const sample = OCR_SAMPLES[state.ocrSampleIndex % OCR_SAMPLES.length];
+      state.ocrSampleIndex += 1;
+      saveState();
+
+      document.getElementById('claim-category').value = sample.category;
+      document.getElementById('claim-patient').value = sample.patient;
+      document.getElementById('claim-provider').value = sample.provider;
+      document.getElementById('claim-nmc').value = sample.nmcReg;
+      document.getElementById('claim-invoice').value = sample.invoiceNo;
+      document.getElementById('claim-date').value = sample.date;
+      document.getElementById('claim-amount').value = sample.amount;
+
+      const banner = document.getElementById('ocr-banner');
+      const bannerText = document.getElementById('ocr-banner-text');
+      if (banner && bannerText) {
+        banner.classList.remove('hidden');
+        bannerText.textContent = sample.ocrNote;
+      }
+
+      recalculatePayoutPreview();
+      showToast('AI OCR scanned bill & verified NMC/GSTIN details!', 'teal');
+    }
+
+    function recalculatePayoutPreview() {
+      const catEl = document.getElementById('claim-category');
+      const amtEl = document.getElementById('claim-amount');
+      const breakdownEl = document.getElementById('payout-breakdown-text');
+      const netEl = document.getElementById('payout-net-amount');
+      if (!catEl || !amtEl || !breakdownEl || !netEl) return;
+
+      const category = catEl.value;
+      const gross = Math.max(0, Number(amtEl.value) || 0);
+      const plan = getCurrentPlan();
+      const usage = getMonthlyUsage('Nov 2026');
+
+      const afterCoPay = Math.round(gross * (1 - plan.coPayPercent / 100));
+      const catRemaining = usage.remainingByCategory[category];
+      const totalRemaining = usage.remainingTotal;
+      const eligible = Math.max(0, Math.min(afterCoPay, catRemaining, totalRemaining));
+
+      const coPayAmt = gross - afterCoPay;
+      let capNote = `Within ${category} sub-limit (${formatINR(catRemaining)} left)`;
+      if (afterCoPay > catRemaining) {
+        capNote = `Capped at remaining ${category} sub-limit (${formatINR(catRemaining)})`;
+      }
+
+      breakdownEl.textContent = `Gross ${formatINR(gross)} − ${plan.coPayPercent}% Co-Pay (${formatINR(coPayAmt)}) • ${capNote}`;
+      netEl.textContent = formatINR(eligible);
+    }
+
+    function handleClaimSubmit(event) {
+      event.preventDefault();
+      const category = document.getElementById('claim-category').value;
+      const patient = document.getElementById('claim-patient').value;
+      const provider = document.getElementById('claim-provider').value.trim();
+      const nmcReg = document.getElementById('claim-nmc').value.trim();
+      const invoiceNo = document.getElementById('claim-invoice').value.trim();
+      const date = document.getElementById('claim-date').value;
+      const grossAmount = Math.max(1, Number(document.getElementById('claim-amount').value) || 0);
+
+      const plan = getCurrentPlan();
+      const usage = getMonthlyUsage('Nov 2026');
+      const afterCoPay = Math.round(grossAmount * (1 - plan.coPayPercent / 100));
+      const payoutAmount = Math.max(0, Math.min(afterCoPay, usage.remainingByCategory[category], usage.remainingTotal));
+
+      if (payoutAmount <= 0) {
+        showToast('Monthly sub-limit exhausted for this category! Upgrade plan or wait for next month cycle.', 'rose');
+        return;
+      }
+
+      const newClaim = {
+        id: 'CLM-' + Math.floor(9200 + Math.random() * 799),
+        month: 'Nov 2026',
+        category,
+        patient,
+        provider,
+        nmcReg,
+        invoiceNo,
+        date,
+        grossAmount,
+        payoutAmount,
+        status: 'AI OCR Verified',
+        utr: 'Queued for UPI Auto-Payout',
+        ocrScore: 97,
+        fraudRisk: 'Low'
+      };
+
+      state.claims.unshift(newClaim);
+      state.selectedMonth = 'Nov 2026';
+      saveState();
+      renderApp();
+      showToast(`Claim ${newClaim.id} verified! Eligible payout ${formatINR(payoutAmount)} queued for UPI.`, 'teal');
+    }
+
+    // =========================================================================
+    // 6. MODULE 2: HAPPINESS VOUCHERS (SHOPPING & TRAVEL)
+    // =========================================================================
+    function renderVouchersModule() {
+      const plan = getCurrentPlan();
+      const vStats = getVoucherStats();
+      const filteredVouchers = state.vouchers.filter(v =>
+        state.voucherCategoryFilter === 'all' ? true : v.category === state.voucherCategoryFilter
+      );
+
+      return `
+        <div class="space-y-6">
+          <!-- Happiness Wallet Hero Banner -->
+          <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg mobile-compact-pad">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-950/25 text-white">
+                  🎁 Monthly Wellness &amp; Lifestyle Dividend
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight">
+                  Shopping &amp; Travel Happiness Vouchers
+                </h1>
+                <p class="text-xs sm:text-sm text-amber-50/95 leading-relaxed">
+                  Even in months when you stay 100% healthy and don't visit a doctor, your <strong>${plan.name}</strong> subscription unlocks <strong>${formatINR(plan.monthlyVoucherAllowance)}/month</strong> in Happiness Quota—redeemable for higher face-value travel &amp; shopping passes!
+                </p>
+              </div>
+
+              <div class="bg-slate-950/30 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 min-w-[260px]">
+                <div class="flex justify-between items-center text-xs text-amber-100">
+                  <span>Available Voucher Quota</span>
+                  <span class="font-bold text-white">${formatINR(vStats.totalQuota)} Total</span>
+                </div>
+                <div class="text-3xl font-display font-extrabold text-white mt-1">${formatINR(vStats.remainingQuota)}</div>
+                <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-amber-100">
+                  <span>Bonus (claims + learning): <strong>+${formatINR(vStats.bonusQuota + vStats.learnBonus)}</strong></span>
+                  <span>Unlocked Value: <strong>${formatINR(vStats.totalFaceValueUnlocked)}</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${[
+                { id: 'all', label: 'All Rewards (8)' },
+                { id: 'travel', label: '✈️ Travel & Stays' },
+                { id: 'shopping', label: '🛍️ Shopping & Fashion' },
+                { id: 'dining', label: '🏃 Fitness & Dining' }
+              ].map(cat => `
+                <button onclick="setVoucherFilter('${cat.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  state.voucherCategoryFilter === cat.id
+                    ? 'bg-slate-900 text-white shadow'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                }">
+                  ${cat.label}
+                </button>
+              `).join('')}
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Partner co-funded deals give up to <strong>1.5x–2x face value</strong> on your monthly quota</span>
+          </div>
+
+          <!-- Voucher Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 desktop-grid-override">
+            ${filteredVouchers.map(v => {
+              const isUnlocked = v.status === 'unlocked' || v.status === 'redeemed';
+              return `
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                  <div>
+                    <div class="bg-gradient-to-r ${v.color} p-4 text-white flex items-center justify-between">
+                      <div>
+                        <span class="text-[11px] uppercase tracking-wider font-bold opacity-85">${v.brand}</span>
+                        <div class="text-xl font-display font-extrabold mt-0.5">Worth ${formatINR(v.faceValue)}</div>
+                      </div>
+                      <span class="text-3xl">${v.icon}</span>
+                    </div>
+                    <div class="p-4">
+                      <h3 class="font-display font-bold text-slate-900 text-sm">${v.title}</h3>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">${v.subtitle}</p>
+                    </div>
+                  </div>
+
+                  <div class="p-4 pt-0 space-y-3">
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-dashed border-slate-200">
+                      <span>Quota Cost: <strong class="text-slate-900">${formatINR(v.costFromQuota)}</strong></span>
+                      <span>Valid till ${v.expiry}</span>
+                    </div>
+
+                    ${isUnlocked ? `
+                      <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-extrabold text-amber-950 tracking-wide">${v.code}</span>
+                        <button onclick="copyPromoCode('${v.code}')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold transition">
+                          Copy Code
+                        </button>
+                      </div>
+                    ` : `
+                      <button onclick="unlockVoucher('${v.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-xs font-bold transition shadow-sm">
+                        Unlock for ${formatINR(v.costFromQuota)} Quota
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Voucher Redemption History -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 mobile-compact-pad">
+            <h2 class="text-lg font-display font-extrabold text-slate-900 mb-1">Unlocked &amp; Redeemed Voucher Ledger</h2>
+            <p class="text-xs text-slate-500 mb-4">Your active shopping &amp; travel codes ready for checkout</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <th class="py-2.5 px-3">Date</th>
+                    <th class="py-2.5 px-3">Partner Brand</th>
+                    <th class="py-2.5 px-3">Offer</th>
+                    <th class="py-2.5 px-3">Quota Used</th>
+                    <th class="py-2.5 px-3">Voucher Value</th>
+                    <th class="py-2.5 px-3">Promo Code</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                  ${state.voucherHistory.map(item => `
+                    <tr>
+                      <td class="py-3 px-3 text-slate-500">${item.date}</td>
+                      <td class="py-3 px-3 font-bold text-slate-900">${item.brand}</td>
+                      <td class="py-3 px-3 text-slate-700">${item.title}</td>
+                      <td class="py-3 px-3 text-slate-600">${formatINR(item.quotaUsed)}</td>
+                      <td class="py-3 px-3 font-extrabold text-emerald-600">${formatINR(item.faceValue)}</td>
+                      <td class="py-3 px-3">
+                        <button onclick="copyPromoCode('${item.code}')" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200">
+                          ${item.code} 📋
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setVoucherFilter(category) {
+      state.voucherCategoryFilter = category;
+      saveState();
+      renderApp();
+    }
+
+    function unlockVoucher(voucherId) {
+      const voucher = state.vouchers.find(v => v.id === voucherId);
+      if (!voucher || voucher.status !== 'available') return;
+
+      const vStats = getVoucherStats();
+      if (vStats.remainingQuota < voucher.costFromQuota) {
+        showToast(`Not enough Happiness Quota (${formatINR(vStats.remainingQuota)} left). Upgrade plan for higher monthly quota!`, 'rose');
+        return;
+      }
+
+      voucher.status = 'unlocked';
+      state.voucherHistory.unshift({
+        date: '2026-11-25',
+        brand: voucher.brand,
+        title: voucher.title,
+        quotaUsed: voucher.costFromQuota,
+        faceValue: voucher.faceValue,
+        code: voucher.code
+      });
+
+      saveState();
+      renderApp();
+      showToast(`Unlocked ${voucher.brand} (${formatINR(voucher.faceValue)})! Code: ${voucher.code}`, 'gold');
+    }
+
+    // =========================================================================
+    // 7. MODULE 3: EKA-STYLE HEALTH VAULT & CASHLESS REORDER
+    // =========================================================================
+    function renderHealthVaultModule() {
+      const usage = getMonthlyUsage('Nov 2026');
+
+      return `
+        <div class="space-y-6">
+          <!-- PHR & ABDM Header -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mobile-compact-pad">
+            <div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700">Eka Care Smart PHR • ABDM Consent Verified</span>
+              <h1 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900 mt-2">Digitized Prescriptions &amp; Longitudinal Vitals</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Every uploaded prescription auto-syncs to your health locker and enables ₹0 cashless medicine refills.</p>
+            </div>
+            <div class="bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200 text-xs">
+              <div class="text-slate-500">Pharmacy Wallet Left (Nov)</div>
+              <div class="text-xl font-display font-extrabold text-teal-700">${formatINR(usage.remainingByCategory.pharmacy)}</div>
+            </div>
+          </div>
+
+          <!-- Health Vitals Trend Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 desktop-grid-override">
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">HbA1c (Glycated Hemoglobin)</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Optimal</span>
+              </div>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-2">5.6%</div>
+              <p class="text-[11px] text-slate-400 mt-1">Improved from 6.1% (Aug 2026)</p>
+              <div class="mt-3 flex items-end gap-1.5 h-10">
+                <div class="w-1/4 bg-slate-200 rounded-t h-9"></div>
+                <div class="w-1/4 bg-slate-200 rounded-t h-7"></div>
+                <div class="w-1/4 bg-teal-300 rounded-t h-6"></div>
+                <div class="w-1/4 bg-teal-600 rounded-t h-5"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Vitamin D (25-OH)</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">Supplementing</span>
+              </div>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-2">34 ng/mL</div>
+              <p class="text-[11px] text-slate-400 mt-1">Up from 19 ng/mL (Sep 2026)</p>
+              <div class="mt-3 flex items-end gap-1.5 h-10">
+                <div class="w-1/4 bg-amber-200 rounded-t h-4"></div>
+                <div class="w-1/4 bg-amber-300 rounded-t h-6"></div>
+                <div class="w-1/4 bg-teal-400 rounded-t h-8"></div>
+                <div class="w-1/4 bg-teal-600 rounded-t h-10"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Blood Pressure (Avg)</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Normal</span>
+              </div>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-2">118/78 <span class="text-xs font-normal text-slate-400">mmHg</span></div>
+              <p class="text-[11px] text-slate-400 mt-1">Recorded at Apollo Clinic, Pune</p>
+              <div class="mt-3 flex items-end gap-1.5 h-10">
+                <div class="w-1/4 bg-teal-500 rounded-t h-7"></div>
+                <div class="w-1/4 bg-teal-500 rounded-t h-7"></div>
+                <div class="w-1/4 bg-teal-600 rounded-t h-6"></div>
+                <div class="w-1/4 bg-teal-600 rounded-t h-6"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digitized e-Prescriptions with Cashless Wallet Reorder -->
+          <div class="space-y-4">
+            <h2 class="text-lg font-display font-extrabold text-slate-900">Smart Digitized Prescriptions (1-Click Cashless Refill)</h2>
+            ${state.prescriptions.map(rx => `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5 mobile-compact-pad">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">${rx.id}</span>
+                    <span class="text-xs font-semibold text-slate-500">${rx.date}</span>
+                    <span class="text-xs font-bold text-teal-700">• ${rx.doctor}</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-900">Diagnosis: ${rx.diagnosis}</p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${rx.medicines.map(m => `
+                      <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">💊 ${m}</span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2 shrink-0">
+                  <div class="text-xs text-slate-500">Partner Pharmacy Total: <strong class="text-slate-900">${formatINR(rx.pharmacyEstimate)}</strong></div>
+                  ${rx.reordered ? `
+                    <span class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                      ✓ Cashless Order Dispatched (₹0 Paid)
+                    </span>
+                  ` : `
+                    <button onclick="reorderCashlessRx('${rx.id}')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow transition">
+                      1-Click Reorder Cashless (₹0 Co-Pay)
+                    </button>
+                  `}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function reorderCashlessRx(rxId) {
+      const rx = state.prescriptions.find(r => r.id === rxId);
+      if (!rx || rx.reordered) return;
+
+      const usage = getMonthlyUsage('Nov 2026');
+      if (usage.remainingByCategory.pharmacy < rx.pharmacyEstimate) {
+        showToast('Insufficient monthly pharmacy wallet balance for cashless refill.', 'rose');
+        return;
+      }
+
+      rx.reordered = true;
+      state.claims.unshift({
+        id: 'CLM-' + Math.floor(9200 + Math.random() * 799),
+        month: 'Nov 2026',
+        category: 'pharmacy',
+        patient: 'Rohan Sharma (Self)',
+        provider: 'SvaasEka Cashless e-Pharmacy (1mg Partner)',
+        nmcReg: 'EKA-ERX-' + rx.id,
+        invoiceNo: 'CASHLESS-' + rx.id,
+        date: '2026-11-25',
+        grossAmount: rx.pharmacyEstimate,
+        payoutAmount: rx.pharmacyEstimate,
+        status: 'Paid via UPI',
+        utr: 'CASHLESS-WALLET-BURN',
+        ocrScore: 100,
+        fraudRisk: 'Low'
+      });
+
+      saveState();
+      renderApp();
+      showToast(`Cashless medicine order placed for ${rx.id}! ${formatINR(rx.pharmacyEstimate)} deducted from OPD wallet.`, 'teal');
+    }
+
+    // =========================================================================
+    // 8. MODULE 4: ADMIN CLAIMS ADJUDICATION & UNIT ECONOMICS DESK
+    // =========================================================================
+    function renderAdminModule() {
+      const plan = getCurrentPlan();
+      const sim = state.adminSim;
+
+      // Unit Economics Math (Per Subscriber / Month)
+      const subFee = plan.monthlyPrice;
+      const expectedClaimOutflow = Math.round(plan.monthlyOpdLimit * (sim.utilizationPct / 100));
+      const actualVoucherCost = Math.round(plan.monthlyVoucherAllowance * sim.voucherPartnerCostRatio);
+      const netMarginPerUser = subFee - expectedClaimOutflow - actualVoucherCost;
+      const totalMonthlyRevenue = subFee * sim.subscribers;
+      const courseUptake = sim.courseUptakePct === undefined ? 12 : sim.courseUptakePct;
+      const avgCoursePrice = Math.round(COURSES.reduce((s, c) => s + c.price, 0) / COURSES.length);
+      const courseEnrolments = Math.round(sim.subscribers * (courseUptake / 100));
+      const courseRevenue = courseEnrolments * avgCoursePrice;
+      const totalNetMargin = netMarginPerUser * sim.subscribers + courseRevenue;
+      const mlrPct = Math.round((expectedClaimOutflow / subFee) * 100);
+
+      return `
+        <div class="space-y-6">
+          <!-- Unit Economics KPI Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 desktop-grid-override">
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-400 uppercase">Monthly Subscription Pool</span>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-1">${formatINR(totalMonthlyRevenue)}</div>
+              <p class="text-xs text-teal-600 font-semibold mt-1">${sim.subscribers.toLocaleString()} active subscribers @ ${formatINR(subFee)}/mo</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-400 uppercase">Est. OPD Claims Outflow</span>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-1">${formatINR(expectedClaimOutflow * sim.subscribers)}</div>
+              <p class="text-xs text-slate-500 mt-1">Utilization: <strong>${sim.utilizationPct}%</strong> of ${formatINR(plan.monthlyOpdLimit)} cap</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-400 uppercase">Subsidized Voucher Cost</span>
+              <div class="text-2xl font-display font-extrabold text-amber-600 mt-1">${formatINR(actualVoucherCost * sim.subscribers)}</div>
+              <p class="text-xs text-slate-500 mt-1">${formatINR(plan.monthlyVoucherAllowance)} face value costs ${formatINR(actualVoucherCost)}/user</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-400 uppercase">Learn Course Revenue</span>
+              <div class="text-2xl font-display font-extrabold text-indigo-600 mt-1">${formatINR(courseRevenue)}</div>
+              <p class="text-xs text-slate-500 mt-1">${courseEnrolments.toLocaleString()} enrolments @ avg ${formatINR(avgCoursePrice)} • 62% completion</p>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-md">
+              <span class="text-xs font-bold text-teal-400 uppercase">Net Monthly Contribution</span>
+              <div class="text-2xl font-display font-extrabold mt-1 ${totalNetMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                ${formatINR(totalNetMargin)}
+              </div>
+              <p class="text-xs text-slate-300 mt-1">${formatINR(netMarginPerUser)} / member / mo + courses • Claims Ratio ${mlrPct}%</p>
+            </div>
+          </div>
+
+          <!-- Interactive Unit Economics & Breakage Simulator -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Business Model Simulator</span>
+                <h2 class="text-lg font-display font-extrabold text-slate-900">Monthly Plan, Utilization &amp; Voucher Margin Controls</h2>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Active Plan Tier: ${plan.name}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-700">Active Subscribers</span>
+                  <span class="text-teal-700">${sim.subscribers.toLocaleString()} users</span>
+                </div>
+                <input type="range" min="100" max="25000" step="100" value="${sim.subscribers}" oninput="updateAdminSim('subscribers', this.value)" class="w-full accent-teal-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-700">Avg. Monthly OPD Wallet Utilization</span>
+                  <span class="text-teal-700">${sim.utilizationPct}%</span>
+                </div>
+                <input type="range" min="2" max="60" step="1" value="${sim.utilizationPct}" oninput="updateAdminSim('utilizationPct', this.value)" class="w-full accent-teal-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-700">Net Voucher Cost (after partner funding)</span>
+                  <span class="text-amber-600">${Math.round(sim.voucherPartnerCostRatio * 100)}% of face value</span>
+                </div>
+                <input type="range" min="0.06" max="0.80" step="0.02" value="${sim.voucherPartnerCostRatio}" oninput="updateAdminSim('voucherPartnerCostRatio', this.value)" class="w-full accent-amber-500" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-700">Paid Course Uptake</span>
+                  <span class="text-indigo-600">${courseUptake}% of subscribers / mo</span>
+                </div>
+                <input type="range" min="0" max="40" step="1" value="${courseUptake}" oninput="updateAdminSim('courseUptakePct', this.value)" class="w-full accent-indigo-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Claims Adjudication Queue -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm mobile-compact-pad">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-display font-extrabold text-slate-900">Claims Adjudication &amp; Instant UPI Settlement Queue</h2>
+                <p class="text-xs text-slate-500">Approve claims submitted by members to trigger instant UPI payout &amp; update their wallet</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3">Claim &amp; Member</th>
+                    <th class="py-3 px-3">Provider &amp; NMC Reg</th>
+                    <th class="py-3 px-3">AI OCR Score</th>
+                    <th class="py-3 px-3">Gross / Payout</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-3 text-right">Adjudicator Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                  ${state.claims.map(c => {
+                    const isPending = c.status === 'AI OCR Verified' || c.status === 'Submitted';
+                    return `
+                      <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-3">
+                          <div class="font-mono font-bold text-slate-900">${c.id}</div>
+                          <div class="text-xs text-slate-600">${c.patient}</div>
+                          <div class="text-[11px] text-slate-400">${c.month} • ${c.date}</div>
+                        </td>
+                        <td class="py-3.5 px-3">
+                          <div class="font-semibold text-slate-800">${c.provider}</div>
+                          <div class="text-[11px] font-mono text-teal-700">${c.nmcReg}</div>
+                        </td>
+                        <td class="py-3.5 px-3">
+                          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs">${c.ocrScore}% Match</span>
+                          <div class="text-[10px] text-slate-400 mt-0.5">Fraud Risk: ${c.fraudRisk}</div>
+                        </td>
+                        <td class="py-3.5 px-3">
+                          <div class="text-xs text-slate-500">Gross: ${formatINR(c.grossAmount)}</div>
+                          <div class="font-extrabold text-slate-900">Pay: ${formatINR(c.payoutAmount)}</div>
+                        </td>
+                        <td class="py-3.5 px-3">
+                          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                            c.status === 'Paid via UPI'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : c.status === 'Rejected'
+                              ? 'bg-rose-100 text-rose-800'
+                              : 'bg-amber-100 text-amber-800'
+                          }">${c.status}</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-right">
+                          ${isPending ? `
+                            <div class="inline-flex items-center gap-2">
+                              <button onclick="adjudicateClaim('${c.id}', 'approve')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">
+                                Approve &amp; Pay UPI
+                              </button>
+                              <button onclick="adjudicateClaim('${c.id}', 'reject')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+                                Reject
+                              </button>
+                            </div>
+                          ` : `
+                            <span class="text-[11px] font-mono text-slate-400">${c.utr}</span>
+                          `}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateAdminSim(key, value) {
+      state.adminSim[key] = Number(value);
+      saveState();
+      renderApp();
+    }
+
+    function adjudicateClaim(claimId, decision) {
+      const claim = state.claims.find(c => c.id === claimId);
+      if (!claim) return;
+
+      if (decision === 'approve') {
+        claim.status = 'Paid via UPI';
+        claim.utr = 'UPI' + Math.floor(63000000000 + Math.random() * 999999999);
+        showToast(`Claim ${claim.id} approved! ${formatINR(claim.payoutAmount)} transferred via UPI (${claim.utr}).`, 'teal');
+      } else {
+        claim.status = 'Rejected';
+        claim.utr = 'Rejected - Policy Exclusion';
+        showToast(`Claim ${claim.id} rejected and wallet limit restored.`, 'rose');
+      }
+
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 9. PLAN SELECTION & SUBSCRIPTION MODAL
+    // =========================================================================
+    function openPlanModal() {
+      renderPlanCards();
+      document.getElementById('plan-modal').classList.remove('hidden');
+    }
+
+    function closePlanModal() {
+      document.getElementById('plan-modal').classList.add('hidden');
+    }
+
+    function toggleBillingCycle() {
+      state.billingCycle = state.billingCycle === 'monthly' ? 'annual' : 'monthly';
+      const dot = document.getElementById('billing-dot');
+      if (dot) {
+        dot.style.transform = state.billingCycle === 'annual' ? 'translateX(28px)' : 'translateX(0px)';
+      }
+      saveState();
+      renderPlanCards();
+    }
+
+    function renderPlanCards() {
+      const container = document.getElementById('plan-cards-container');
+      if (!container) return;
+
+      const isAnnual = state.billingCycle === 'annual';
+
+      container.innerHTML = Object.values(PLANS).map(p => {
+        const isCurrent = p.id === state.currentPlanId;
+        const effectiveMonthly = isAnnual ? Math.round(p.monthlyPrice * 0.85) : p.monthlyPrice;
+        const totalMonthlyBenefit = p.monthlyOpdLimit + p.monthlyVoucherAllowance;
+
+        return `
+          <div class="rounded-3xl p-5 border-2 ${isCurrent ? 'border-teal-600 bg-teal-50/30' : 'border-slate-200 bg-white'} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isCurrent ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                  ${isCurrent ? 'Current Active Plan' : p.badge}
+                </span>
+                <span class="text-xs font-bold text-amber-600">${formatINR(totalMonthlyBenefit)}/mo Value</span>
+              </div>
+              <h3 class="text-xl font-display font-extrabold text-slate-900">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1">${p.tagline}</p>
+
+              <div class="mt-4 pb-4 border-b border-slate-100">
+                <span class="text-3xl font-display font-extrabold text-slate-900">${formatINR(effectiveMonthly)}</span>
+                <span class="text-xs text-slate-500">/ month ${isAnnual ? '(billed annually)' : ''}</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center gap-2">✅ <strong>${formatINR(p.monthlyOpdLimit)}/mo</strong> OPD Reimbursement Limit</li>
+                <li class="flex items-center gap-2">🎁 <strong>${formatINR(p.monthlyVoucherAllowance)}/mo</strong> Shopping &amp; Travel Vouchers</li>
+                <li class="flex items-center gap-2">👨‍👩‍👧‍👦 <strong>${p.membersCovered}</strong></li>
+                <li class="flex items-center gap-2">💳 <strong>${p.coPayPercent}% Co-Pay</strong> on out-of-network bills</li>
+                <li class="flex items-center gap-2">🎓 <strong>${COURSES.filter(c => c.includedIn.includes(p.id)).length} Learn courses</strong> included free</li>
+              </ul>
+            </div>
+
+            <button onclick="selectPlan('${p.id}')" class="mt-6 w-full py-2.5 rounded-xl font-bold text-xs transition ${
+              isCurrent
+                ? 'bg-slate-200 text-slate-600 cursor-default'
+                : 'bg-slate-900 hover:bg-teal-600 text-white shadow'
+            }">
+              ${isCurrent ? 'Active Subscription' : `Switch to ${p.name}`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPlan(planId) {
+      if (state.currentPlanId === planId) return;
+      state.currentPlanId = planId;
+      saveState();
+      closePlanModal();
+      renderApp();
+      const plan = getCurrentPlan();
+      showToast(`Subscribed to ${plan.name}! Monthly OPD limit is now ${formatINR(plan.monthlyOpdLimit)} + ${formatINR(plan.monthlyVoucherAllowance)} vouchers.`, 'teal');
+    }
+
+    // =========================================================================
+    // 10. MASTER RENDER LOOP
+    // =========================================================================
+    function isNativeApp() {
+      return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    }
+
+    function renderApp() {
+      document.body.classList.toggle('native-app', isNativeApp());
+      applyViewportStyling();
+      updateNavigationHighlights();
+
+      const appContent = document.getElementById('app-content');
+      if (!appContent) return;
+
+      if (state.activeTab === 'policy') {
+        appContent.innerHTML = renderPolicyModule();
+      } else if (state.activeTab === 'learn') {
+        appContent.innerHTML = renderLearnModule();
+      } else if (state.activeTab === 'member') {
+        appContent.innerHTML = renderMemberPortal();
+        recalculatePayoutPreview();
+      } else if (state.activeTab === 'vouchers') {
+        appContent.innerHTML = renderVouchersModule();
+      } else if (state.activeTab === 'phr') {
+        appContent.innerHTML = renderHealthVaultModule();
+      } else if (state.activeTab === 'admin') {
+        appContent.innerHTML = renderAdminModule();
+      }
+    }
+
+    window.onload = function () {
+      renderApp();
+    };
+  </script>
+</body>
+</html>
