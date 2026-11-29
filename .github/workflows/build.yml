@@ -1,0 +1,43 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Create app project
+        run: |
+          mkdir -p app/www
+          cp index.html app/www/index.html
+          cd app
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          echo '{"appId":"com.svaaseka.plus","appName":"SvaasEka+","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          npx cap sync android
+      - name: Build APK
+        run: |
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../SvaasEka.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SvaasEka-APK
+          path: SvaasEka.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: demo-${{ github.run_number }}
+          name: SvaasEka+ demo build ${{ github.run_number }}
+          files: SvaasEka.apk
